@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
+import java.util.Properties;
 import org.junit.jupiter.api.Test;
 
 class EmailSettingsTest {
@@ -27,12 +27,16 @@ class EmailSettingsTest {
 
     @Test
     void buildsDisabledSettingsFromConfig() {
-        EmailSettings settings = EmailSettings.from(ApplicationConfig.getInstance());
-        assertTrue(settings.isEnabled()); 
-        
+        Properties overrides = new Properties();
+        overrides.setProperty("mail.enabled", "false");
+
+        ApplicationConfig config =
+                ApplicationConfig.fromProperties(overrides);
+
+        EmailSettings settings = EmailSettings.from(config);
+
+        assertFalse(settings.isEnabled());
         assertEquals(587, settings.getPort());
-        
-        
     }
 
 
